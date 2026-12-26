@@ -1,0 +1,20 @@
+{
+  "header": {
+    "alg": "HS256",
+    "typ": "JWT",
+    "kid": "7d39f878-331c-4591-84f8-341c1165cdf7"
+  },
+  "payload": {
+    "exp": 1798278976,
+    "iat": 1798277176,
+    "jti": "5eb2e004-dc44-4ff7-8171-2fd0e5b49345",
+    "iss": "http://localhost:8080/realms/bdcc-realm",
+    "aud": "http://localhost:8080/realms/bdcc-realm",
+    "sub": "037e91d3-ecb1-48f4-bd81-e69c3e29a5c1",
+    "typ": "Refresh",
+    "azp": "ecom-client",
+    "session_state": "2fa789a9-b071-48d9-99ac-4f08612fff77",
+    "scope": "email profile",
+    "sid": "2fa789a9-b071-48d9-99ac-4f08612fff77"
+  }
+}

@@ -1,0 +1,11 @@
+downloads/
+tools/
+keycloak-19.0.3/
+**/target/
+**/node_modules/
+**/.angular/
+**/dist/
+*.log
+.idea/
+docs/outputs/*.local.*
+postman/*.local.*

@@ -1,0 +1,12 @@
+.navbar-nav {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+}
+
+.navbar .container-fluid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}

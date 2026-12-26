@@ -1,0 +1,98 @@
+{
+  "info": {
+    "name": "TP Keycloak OAuth2 OIDC",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Tests Postman de la partie 1 et des API securisees de la partie 2."
+  },
+  "variable": [
+    { "key": "keycloak", "value": "http://localhost:8080" },
+    { "key": "realm", "value": "bdcc-realm" },
+    { "key": "client_id", "value": "ecom-client" },
+    { "key": "client_secret", "value": "" },
+    { "key": "username", "value": "user1" },
+    { "key": "password", "value": "1234" },
+    { "key": "access_token", "value": "" },
+    { "key": "refresh_token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Password grant",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const json = pm.response.json();",
+              "pm.collectionVariables.set('access_token', json.access_token);",
+              "pm.collectionVariables.set('refresh_token', json.refresh_token);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/x-www-form-urlencoded" }],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "grant_type", "value": "password" },
+            { "key": "client_id", "value": "{{client_id}}" },
+            { "key": "client_secret", "value": "{{client_secret}}" },
+            { "key": "username", "value": "{{username}}" },
+            { "key": "password", "value": "{{password}}" }
+          ]
+        },
+        "url": "{{keycloak}}/realms/{{realm}}/protocol/openid-connect/token"
+      }
+    },
+    {
+      "name": "2. Refresh token grant",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/x-www-form-urlencoded" }],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "grant_type", "value": "refresh_token" },
+            { "key": "client_id", "value": "{{client_id}}" },
+            { "key": "client_secret", "value": "{{client_secret}}" },
+            { "key": "refresh_token", "value": "{{refresh_token}}" }
+          ]
+        },
+        "url": "{{keycloak}}/realms/{{realm}}/protocol/openid-connect/token"
+      }
+    },
+    {
+      "name": "3. Client credentials grant",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/x-www-form-urlencoded" }],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "grant_type", "value": "client_credentials" },
+            { "key": "client_id", "value": "{{client_id}}" },
+            { "key": "client_secret", "value": "{{client_secret}}" }
+          ]
+        },
+        "url": "{{keycloak}}/realms/{{realm}}/protocol/openid-connect/token"
+      }
+    },
+    {
+      "name": "4. GET products with token",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+        "url": "http://localhost:8087/api/products"
+      }
+    },
+    {
+      "name": "5. GET orders with token",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{access_token}}" }],
+        "url": "http://localhost:8088/api/orders"
+      }
+    }
+  ]
+}

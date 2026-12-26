@@ -1,0 +1,46 @@
+{
+  "status": 200,
+  "body": {
+    "id": "0ac980dc-2aee-41c4-8eda-2b577eba4d9a",
+    "date": "2026-12-26",
+    "state": "PENDING",
+    "productItems": [
+      {
+        "id": 1,
+        "productId": "P01",
+        "price": 2590.3493162791274,
+        "quantity": 14,
+        "product": {
+          "id": "P01",
+          "name": "Computer",
+          "price": 2300.0,
+          "quantity": 5
+        }
+      },
+      {
+        "id": 2,
+        "productId": "P02",
+        "price": 4298.045276507997,
+        "quantity": 12,
+        "product": {
+          "id": "P02",
+          "name": "Printer",
+          "price": 1200.0,
+          "quantity": 10
+        }
+      },
+      {
+        "id": 3,
+        "productId": "P03",
+        "price": 5922.129879615547,
+        "quantity": 17,
+        "product": {
+          "id": "P03",
+          "name": "Smart Phone",
+          "price": 4200.0,
+          "quantity": 34
+        }
+      }
+    ]
+  }
+}

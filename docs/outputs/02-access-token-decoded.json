@@ -1,0 +1,48 @@
+{
+  "header": {
+    "alg": "RS256",
+    "typ": "JWT",
+    "kid": "77N-m7ffdEAIRwRLg5Y8QdRQTO1lMwuYlfR8dNqi0x4"
+  },
+  "payload": {
+    "exp": 1798277476,
+    "iat": 1798277176,
+    "jti": "97426782-b243-4579-8783-c70fc19381e1",
+    "iss": "http://localhost:8080/realms/bdcc-realm",
+    "aud": "account",
+    "sub": "037e91d3-ecb1-48f4-bd81-e69c3e29a5c1",
+    "typ": "Bearer",
+    "azp": "ecom-client",
+    "session_state": "2fa789a9-b071-48d9-99ac-4f08612fff77",
+    "acr": "1",
+    "allowed-origins": [
+      "http://localhost:4200"
+    ],
+    "realm_access": {
+      "roles": [
+        "offline_access",
+        "default-roles-bdcc-realm",
+        "uma_authorization",
+        "ADMIN",
+        "USER"
+      ]
+    },
+    "resource_access": {
+      "account": {
+        "roles": [
+          "manage-account",
+          "manage-account-links",
+          "view-profile"
+        ]
+      }
+    },
+    "scope": "email profile",
+    "sid": "2fa789a9-b071-48d9-99ac-4f08612fff77",
+    "email_verified": true,
+    "name": "Mohamed Youssfi",
+    "preferred_username": "user1",
+    "given_name": "Mohamed",
+    "family_name": "Youssfi",
+    "email": "user1@gmail.com"
+  }
+}

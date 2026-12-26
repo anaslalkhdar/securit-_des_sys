@@ -1,0 +1,10 @@
+{
+  "access_token": "<redacted-jwt>",
+  "expires_in": 300,
+  "refresh_expires_in": 1798,
+  "refresh_token": "<redacted-jwt>",
+  "token_type": "Bearer",
+  "not-before-policy": 0,
+  "session_state": "2fa789a9-b071-48d9-99ac-4f08612fff77",
+  "scope": "email profile"
+}

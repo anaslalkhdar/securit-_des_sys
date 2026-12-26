@@ -1,0 +1,7 @@
+{
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 1800,
+  "revokeRefreshToken": false,
+  "refreshTokenMaxReuse": 0
+}
